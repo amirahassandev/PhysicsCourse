@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Physics Course - Motion & Forces</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, black 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .lesson-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .lesson-btn {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: bold;
+        }
+
+        .lesson-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .lesson-btn.active {
+            background: #fff;
+            color: #3f2856;
+
+        }
+
+        .lesson {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .lesson.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lesson h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 7px 0;
+            color: red;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h3 {
+            color: #4a5568;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .interactive-demo {
+            background: #3f2856;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0 0 80px 0;
+        }
+
+        .demo-canvas {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ball {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #ee5a24);
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            transition: all 0.1s ease;
+        }
+
+        .controls_motion {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .force-arrow {
+            position: absolute;
+            background: #ff6b6b;
+            border-radius: 2px;
+            transform-origin: left center;
+            opacity: 0.8;
+        }
+
+        .force-label {
+            background: green;
+            font-size: 17px;
+            border-radius: 20px;
+            padding: 10px 12px;
+            color: white;
+            font-weight: 700;
+            width: fit-content;
+        }
+
+        .energy-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78, #38a169);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .quiz-section {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .quiz-option.correct {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .quiz-option.incorrect {
+            border-color: #f56565;
+            background: #fff5f5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fff;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #e17055;
+        }
+
+        .highlight-box strong {
+            color: #2d3748;
+        }
+
+        .type-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+
+        /* Left Panel (Controls) */
+        .controls_energy{
+        width: 220px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-left: 20px;
+        }
+
+        .controls_energy label {
+        font-size: 14px;
+        font-weight: bold;
+        }
+
+        .controls_energy input[type=range] {
+        width: 100%;
+        }
+
+        button {
+        padding: 8px;
+        border: none;
+        border-radius: 8px;
+        background: #18b618;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        }
+
+        button:hover {
+        background: #008e00;
+        font-weight: 600;
+        }
+
+        /* Canvas in the center */
+        canvas {
+        flex-grow: 1;
+        background: #cce7ff;
+        border-radius: 12px;
+        margin: 0 20px;
+        }
+
+        /* Right panel (Equation) */
+        .equation {
+        width: 220px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        margin-right: 20px;
+        }
+
+        .equation h3 {
+        margin-top: 0;
+        }
+
+        /* Energy Bar */
+        .energy-container {
+        margin-top: 10px;
+        }
+        .energy-label {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        }
+        .energy-bar {
+        width: 100%;
+        height: 20px;
+        background: #eee;
+        border-radius: 10px;
+        overflow: hidden;
+        }
+        .energy-fill {
+        height: 100%;
+        width: 0;
+        background: green;
+        transition: width 0.2s linear;
+        }
+
+        /* Friction */
+
+        .demo-container {
+            position: relative;
+            width: 800px;
+            height: 300px;
+            margin: 20px auto;
+            background: linear-gradient(to top, #a3d9a5, #d6f5f5);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .surface {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: sienna;
+        }
+        .surface.rough {
+            background: repeating-linear-gradient(
+                90deg,
+                #8B4513 0px,
+                #8B4513 8px,
+                #654321 8px,
+                #654321 16px
+            );
+        }
+
+        .surface.smooth {
+            background: linear-gradient(180deg, #C0C0C0 0%, #808080 100%);
+            border-top: 4px solid #696969;
+        }
+
+        .surface.ice {
+            background: linear-gradient(180deg, #E0F6FF 0%, #87CEEB 100%);
+            border-top: 4px solid #4682B4;
+        }
+
+        .surface.water {
+            background: linear-gradient(180deg, #4169E1 0%, #0000CD 100%);
+            border-top: 4px solid #000080;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.1); }
+        }
+        .ball {
+            position: absolute;
+            bottom: 80px;
+            left: 120px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: red;
+        }
+        .expression {
+            position: absolute;
+            top: 35px;
+            left: 25px;
+            font-size: 31px;
+        }
+        .controls {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .friction-types-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .type-nav-btn {
+            background: rgb(139 218 212);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(15px);
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .type-nav-btn:hover {
+            background: rgb(67 137 132);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .type-nav-btn.active {
+            background: rgb(27 42 45 / 88%);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .type-nav-btn h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .type-nav-btn p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: "gray"
+        }
+
+        .type-nav-btn.active p {
+            opacity: 1;
+        }
+
+        .main-content {
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            backdrop-filter: blur(20px);
+        }
+
+        .friction-section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .friction-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .content-grid {
+            display: grid;
+            margin-bottom: 40px;
+        }
+        .demo-panel {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .animation-container {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            border: 3px solid #e0e7ff;
+        }
+        .object {
+            position: absolute;
+            bottom: 60px;
+            left: 50px;
+            transition: all 3s ease;
+            z-index: 10;
+        }
+
+        .block {
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .wheel {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #333 30%, #666 70%);
+            border-radius: 50%;
+            border: 4px solid #222;
+            position: relative;
+            transition: transform 3s ease;
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .wheel::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            border: 2px dashed #999;
+            border-radius: 50%;
+        }
+
+        .sphere {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #4ecdc4, #44a08d);
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .sphere::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 25%;
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+        }
+
+        .controls_friction {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .control-btn {
+            color: white;
+            border: none;
+            padding: 15px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .force-indicator {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 20;
+        }
+
+        /* Simple Machine */
+        .simulation {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .simulation-title {
+            color: #b21f1f;
+            margin-bottom: 15px;
+        }
+        
+        .canvas-container {
+            width: 100%;
+            height: 300px;
+            background: white;
+            border-radius: 8px;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        canvas {
+            display: block;
+        }
+        
+        .controls {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .lesson {
+                padding: 20px;
+            }
+            
+            .demo-canvas {
+                height: 200px;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Physics Course</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress" style="width: 33%"></div>
+            </div>
+        </div>
+
+        <div class="lesson-nav">
+            <button class="lesson-btn active" onclick="showLesson(1)">Motion</button>
+            <button class="lesson-btn" onclick="showLesson(2)">Gravity & Energy</button>
+            <button class="lesson-btn" onclick="showLesson(3)">Exploring Forces</button>
+            <button class="lesson-btn" onclick="showLesson(4)">Exploring Friction</button>
+            <button class="lesson-btn" onclick="showLesson(5)">Simple Machines</button>
+
+        </div>
+
+
+
+
+        <!-- Motion and Types -->
+        <div class="lesson active" id="lesson1">
+            <h2>Types of Motion</h2>
+            <div class="interactive-demo">
+                
+                <div class="demo-canvas" id="motionCanvas">
+                    <div class="ball" id="motionBall" style="left: 50px; top: 135px;"></div>
+                </div>
+                
+                <div class="controls_motion">
+                    <button class="control-btn" onclick="startLinearMotion()">Linear Motion</button>
+                    <button class="control-btn" onclick="startCircularMotion()">Circular Motion</button>
+                    <button class="control-btn" onclick="startZigzag()">Zigzag Motion</button>
+                    <button class="control-btn" onclick="startVibrational()">Vibrational Motion</button>
+                    <button class="control-btn" onclick="stopMotion()">Stop</button>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <div class="quiz-question">🤔 Quick Check: Which type of motion does a swing exhibit?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Linear Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Oscillatory Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Circular Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Rotational Motion</div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <!-- Gravity & Energy -->
+        <div class="lesson" id="lesson2">
+            <h2 style="color: orange;">⚡ Gravity & Energy ⚡</h2>
+            <div class="interactive-demo" style="display: flex;
+                                                justify-content: space-between;
+                                                align-items: center;
+                                                height: 100vh;
+                                                margin: 0;
+                                                font-family: Arial, sans-serif;">
+                <div class="controls_energy">
+                    <label>Gravity: <span id="gravityValue">9.8</span> m/s²</label>
+                    <input type="range" id="gravitySlider" min="1" max="20" step="0.1" value="9.8">
+
+                    <label>Mass: <span id="massValue">1</span> kg</label>
+                    <input type="range" id="massSlider" min="1" max="10" step="0.1" value="1">
+
+                    <!-- Energy Bar -->
+                    <div class="energy-container">
+                    <div class="energy-label">Energy</div>
+                    <div class="energy-bar">
+                        <div class="energy-fill" id="energyBar"></div>
+                    </div>
+                    </div>
+
+                    <button id="startBtn">Start</button>
+                    <button id="stopBtn">Stop</button>
+                    <button id="continueBtn">Continue</button>
+                </div>
+
+                <!-- Canvas -->
+                <canvas id="canvas" width="400" height="500"></canvas>
+
+                <!-- Right equation -->
+                <div class="equation">
+                    <h3>Weight Equation</h3>
+                    <p style="color: red; font-weight: 600;">W = m × g</p>
+                    <p style="font-size: 13px; color: gray;">m = <span id="eqMass">1</span> kg</p>
+                    <p style="font-size: 13px; color: gray;">g = <span id="eqGravity">9.8</span> m/s²</p>
+                    <p style="color: green;"><strong>W = <span id="weight">9.8</span> N</strong></p>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <div class="quiz-question">🤔 Final Challenge: Which force is responsible for keeping you on the ground?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Friction</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Gravitational Force</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Magnetic Force</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Applied Force</div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+
+        <!-- Exploring Forces -->
+        <div class="lesson" id="lesson3">
+
+            <div class="interactive-demo">
+                <h2 style="color: red;">Balanced vs Unbalanced Forces</h2>
+                <div class="demo-canvas" id="forceCanvas">
+                    <div class="ball" id="forceBall" style="left: 285px; top: 135px; background: linear-gradient(45deg, #ff6b6b, #ee5a24);"></div>
+                    <div class="force-label" id="forceStatus">Forces: Balanced</div>
+                </div>
+                
+                <div class="controls_force">
+                    <button class="control-btn" onclick="applyForce('left')">⬅️ Push Left</button>
+                    <button class="control-btn" onclick="applyForce('right')">Push Right ➡️</button>
+                    <button class="control-btn" onclick="applyForce('both')">⬅️➡️ Both</button>
+                    <button class="control-btn" onclick="resetForces()">Reset</button>
+                </div>
+            </div>
+
+
+            <div class="interactive-demo">
+                <h2 style="color: red">🔧 Effects of forces</h2>
+                
+                <div class="demo-canvas" id="shapeCanvas" style="height: 200px;">
+                    <div id="deformableObject" style="
+                        position: absolute;
+                        left: 250px;
+                        top: 80px;
+                        width: 100px;
+                        height: 40px;
+                        background: linear-gradient(45deg, #ff9a56, #ff6b95);
+                        border-radius: 20px;
+                        transition: all 0.5s ease;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 12px;
+                    ">Object</div>
+                </div>
+                
+                <div class="controls_force_types">
+                    <button class="control-btn" onclick="deformObject('Shape')">Change Shape</button>
+                    <button class="control-btn" onclick="deformObject('Direction')">Change Direction ⬌</button>
+                    <button class="control-btn" onclick="deformObject('Stop Motion')">Stop Motion</button>
+                    <button class="control-btn" onclick="deformObject('Start Motion')">Start Motion</button>
+                    <button class="control-btn" onclick="resetShape()">Reset Shape</button>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <div class="quiz-question">🤔 Final Challenge: Which force is responsible for keeping you on the ground?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Friction</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Gravitational Force</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Magnetic Force</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Applied Force</div>
+                </div>
+            </div>
+        </div> 
+
+
+        <!-- Exploring Friction -->
+        <div class="lesson" id="lesson4">
+            <div class="friction-types-nav">
+                <div class="type-nav-btn active" onclick="showFrictionType('static')">
+                    <h3>🚫 Static Friction</h3>
+                    <p>Resistance to starting motion</p>
+                </div>
+                <div class="type-nav-btn" onclick="showFrictionType('sliding')">
+                    <h3>🏃 Sliding Friction</h3>
+                    <p>Resistance during sliding</p>
+                </div>
+                <div class="type-nav-btn" onclick="showFrictionType('rolling')">
+                    <h3>🎯 Rolling Friction</h3>
+                    <p>Resistance during rolling</p>
+                </div>
+                <div class="type-nav-btn" onclick="showFrictionType('fluid')">
+                    <h3>🌊 Fluid Friction</h3>
+                    <p>Resistance in fluids</p>
+                </div>
+            </div>
+
+
+
+            <div class="main-content">
+                <!-- Static Friction Section -->
+                <div class="friction-section active" id="static-section">
+                    <div class="content-grid">
+                        <div class="animation-container">
+                            <div class="force-indicator" id="static-force">No Force Applied</div>
+                            <div class="surface rough" id="static-surface"></div>
+                            <div class="object" id="static-object">
+                                <div class="block">PUSH →</div>
+                            </div>
+                        </div>
+
+                        <div class="controls_friction">
+                            <button class="control-btn" onclick="applyStaticForce('weak')">💪 Weak Push</button>
+                            <button class="control-btn" onclick="applyStaticForce('medium')">💪💪 Medium Push</button>
+                            <button class="control-btn" onclick="applyStaticForce('strong')">💪💪💪 Strong Push</button>
+                            <button class="control-btn" onclick="resetStatic()">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sliding Friction Section -->
+                <div class="friction-section" id="sliding-section">
+                    <div class="content-grid">
+                       <div class="animation-container">
+                            <div class="force-indicator" id="sliding-force">Ready to Slide</div>
+                            <div class="surface" id="sliding-surface"></div>
+                            <div class="object" id="sliding-object">
+                                <div class="block">SLIDING</div>
+                            </div>
+                        </div>
+                            <div class="controls_friction">
+                                <button class="control-btn" onclick="startSliding('rough')">🧱 Slide on Rough Surface</button>
+                                <button class="control-btn" onclick="startSliding('smooth')">✨ Slide on Smooth Surface</button>
+                                <button class="control-btn" onclick="startSliding('ice')">🧊 Slide on Ice</button>
+                                <button class="control-btn" onclick="resetSliding()">🔄 Reset</button>
+                            </div>
+                    </div>
+                </div>
+
+                <!-- Rolling Friction Section -->
+                <div class="friction-section" id="rolling-section">
+                    <div class="content-grid">
+                        <div class="animation-container">
+                            <div class="force-indicator" id="rolling-force">Ready to Roll</div>
+                            <div class="surface smooth" id="rolling-surface"></div>
+                            <div class="object" id="rolling-object">
+                                <div class="wheel" id="rolling-wheel"></div>
+                            </div>
+                        </div>
+                        <div class="controls_friction">
+                            <button class="control-btn" onclick="startRolling('ball')">⚽ Rolling Ball</button>
+                            <button class="control-btn" onclick="compareRollingSliding()">⚖️ Compare with Slidi</button>
+                            <button class="control-btn" onclick="resetRolling()">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fluid Friction Section -->
+                <div class="friction-section" id="fluid-section">
+                    <div class="content-grid">
+                        <div class="animation-container">
+                            <div class="force-indicator" id="fluid-force">Moving Through Air</div>
+                            <div class="surface water" id="fluid-surface"></div>
+                            <div class="object" id="fluid-object">
+                                <div class="sphere" id="fluid-sphere"></div>
+                            </div>
+                        </div>
+
+                        <div class="controls_friction">
+                            <button class="control-btn" onclick="moveInFluid('air', 'slow')">🌬️ Slow in Air</button>
+                            <button class="control-btn" onclick="moveInFluid('air', 'fast')">💨 Fast in Air</button>
+                            <button class="control-btn" onclick="moveInFluid('water', 'slow')">🌊 Slow in Water</button>
+                            <button class="control-btn" onclick="moveInFluid('water', 'fast')">🏊 Fast in Water</button>
+                            <button class="control-btn" onclick="resetFluid()">🔄 Reset</button>
+                        </div>
+                    </div>
+
+                
+                    
+                </div>
+            </div>
+
+
+
+
+
+
+
+            <div class="quiz-section">
+                <div class="quiz-question">🤔 Quick Check: Which type of motion does a swing exhibit?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Linear Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Oscillatory Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Circular Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Rotational Motion</div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Simple Machines -->
+        <div class="lesson" id="lesson5">
+            <div class="nav-tabs">
+                <div class="nav-tab" data-target="simulation">Interactive Simulation</div>
+            </div>
+            <div class="content">
+            <!-- Introduction -->
+            
+            <!-- Class 1 Levers -->
+            <div class="tab-content" id="class1">
+                <h2 class="section-title">Class 1 Levers: Fulcrum in the Middle</h2>
+                
+                <div class="explanation">
+                    <p>In a class 1 lever, the fulcrum is located between the effort and the load. This type of lever can change the direction of force and provide mechanical advantage depending on the position of the fulcrum.</p>
+                    
+                    <div class="law">
+                        <h3>Characteristics of Class 1 Levers</h3>
+                        <p>• Fulcrum between effort and load</p>
+                        <p>• Can multiply force or distance</p>
+                        <p>• Changes direction of applied force</p>
+                    </div>
+                </div>
+                
+                <div class="simulation">
+                    <h3 class="simulation-title">Class 1 Lever Simulation</h3>
+                    <div class="canvas-container">
+                        <canvas id="class1Canvas" width="800" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Class 2 Levers -->
+            <div class="tab-content" id="class2">
+                <h2 class="section-title">Class 2 Levers: Load in the Middle</h2>
+                
+                <div class="simulation">
+                    <h3 class="simulation-title">Class 2 Lever Simulation</h3>
+                    <div class="canvas-container">
+                        <canvas id="class2Canvas" width="800" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Class 3 Levers -->
+            <div class="tab-content" id="class3">
+                <h2 class="section-title">Class 3 Levers: Effort in the Middle</h2>
+                <div class="simulation">
+                    <h3 class="simulation-title">Class 3 Lever Simulation</h3>
+                    <div class="canvas-container">
+                        <canvas id="class3Canvas" width="800" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Interactive Simulation -->
+            <div class="tab-content" id="simulation">
+                <h2 class="section-title">Interactive Lever Simulation</h2>
+                
+                <div class="explanation">
+                    <p>Use the controls below to change the lever class and see how the position of the fulcrum affects the force required to balance the load.</p>
+                </div>
+                
+                <div class="simulation">
+                    <h3 class="simulation-title">Interactive Lever Simulation</h3>
+                    <div class="canvas-container">
+                        <canvas id="interactiveCanvas" width="800" height="300"></canvas>
+                    </div>
+                    
+                    <div class="controls">
+                        <div class="input-control">
+                            <label for="leverClass">Lever Class:</label>
+                            <select id="leverClass">
+                                <option value="class1">Class 1 - Fulcrum in the Middle</option>
+                                <option value="class2">Class 2 - Load in the Middle</option>
+                                <option value="class3">Class 3 - Effort in the Middle</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-control">
+                            <label for="fulcrumPos">Fulcrum Position:</label>
+                            <input type="range" id="fulcrumPos" min="0.2" max="0.8" step="0.01" value="0.5">
+                            <span class="value-display" id="fulcrumValue">0.5</span>
+                        </div>
+                        
+                        <div class="input-control">
+                            <label for="effortForce">Effort Force (N):</label>
+                            <input type="range" id="effortForce" min="10" max="100" step="1" value="50">
+                            <span class="value-display" id="effortValue">50</span>
+                        </div>
+                    </div>
+                    
+                    <div class="results">
+                        <div class="result-item">
+                            <div>Effort Arm</div>
+                            <div class="result-value" id="effortArm">2.5 m</div>
+                        </div>
+                        <div class="result-item">
+                            <div>Load Arm</div>
+                            <div class="result-value" id="loadArm">2.5 m</div>
+                        </div>
+                        <div class="result-item">
+                            <div>Balanced Load</div>
+                            <div class="result-value" id="loadValue">50 N</div>
+                        </div>
+                        <div class="result-item">
+                            <div>Mechanical Advantage</div>
+                            <div class="result-value" id="mechanicalAdvantage">1.0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+            <div class="quiz-section">
+                <div class="quiz-question">🤔 Quick Check: Which type of motion does a swing exhibit?</div>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Linear Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)">Oscillatory Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Circular Motion</div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)">Rotational Motion</div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+
+
+
+
+
+
+
+    <script>
+        // Global variables
+        let currentLesson = 1;
+        let motionInterval = null;
+        let energyInterval = null;
+        let forceInterval = null;
+        let simInterval = null;
+        let completedQuizzes = new Set();
+        
+        // Animation state variables
+        let ballPosition = { x: 50, y: 50 };
+        let ballVelocity = { x: 0, y: 0 };
+        let forceState = { left: false, right: false, both: false };
+        let simState = { velocity: 0, force: 0, gravity: false, friction: false };
+        
+        // Lesson navigation
+        function showLesson(lessonNum) {
+            // Clear all intervals
+            clearAllIntervals();
+            
+            // Hide all lessons
+            document.querySelectorAll('.lesson').forEach(lesson => {
+                lesson.classList.remove('active');
+            });
+            
+            // Show selected lesson
+            document.getElementById(`lesson${lessonNum}`).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.lesson-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', index === lessonNum - 1);
+            });
+            
+            currentLesson = lessonNum;
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progress = (currentLesson / 5) * 100;
+            document.getElementById('overallProgress').style.width = progress + '%';
+        }
+        
+        function clearAllIntervals() {
+            if (motionInterval) clearInterval(motionInterval);
+            if (energyInterval) clearInterval(energyInterval);
+            if (forceInterval) clearInterval(forceInterval);
+            if (simInterval) clearInterval(simInterval);
+            motionInterval = energyInterval = forceInterval = simInterval = null;
+        }
+
+
+
+
+
+        
+        // Motion animations
+        {
+            const ball = document.getElementById("motionBall");
+            const canvas = document.getElementById("motionCanvas");
+
+            // let motionInterval;
+            let angle = 0;
+            let direction = 1;
+            let zigzagDir = 1;
+            const originalX = 50;
+            const originalY = 135;
+
+            function stopMotion() {
+                clearInterval(motionInterval);
+                ball.style.left = originalX + "px";
+                ball.style.top = originalY + "px";
+            }
+
+            function startLinearMotion() {
+                clearInterval(motionInterval);
+                let pos = ball.offsetLeft;
+                motionInterval = setInterval(() => {
+                    pos += 2;
+                    if (pos > canvas.offsetWidth - 30) pos = 0;
+                    ball.style.left = pos + "px";
+                }, 20);
+            }
+
+            function startCircularMotion() {
+                clearInterval(motionInterval);
+                const centerX = canvas.offsetWidth / 2;
+                const centerY = canvas.offsetHeight / 2;
+                const radius = 80;
+                angle = 0;
+                motionInterval = setInterval(() => {
+                    const x = centerX + radius * Math.cos(angle) - 15;
+                    const y = centerY + radius * Math.sin(angle) - 15;
+                    ball.style.left = x + "px";
+                    ball.style.top = y + "px";
+                    angle += 0.05;
+                }, 20);
+            }
+
+            function startZigzag() {
+                clearInterval(motionInterval);
+                let x = ball.offsetLeft;
+                let y = ball.offsetTop;
+                let dx = 3, dy = 3;
+                motionInterval = setInterval(() => {
+                    x += dx;
+                    y += dy * zigzagDir;
+                    if (x > canvas.offsetWidth - 30 || x < 0) dx *= -1;
+                    if (y > canvas.offsetHeight - 30 || y < 0) zigzagDir *= -1;
+                    ball.style.left = x + "px";
+                    ball.style.top = y + "px";
+                }, 20);
+            }
+
+            function startVibrational() {
+            clearInterval(motionInterval);
+
+
+            const centerX = ball.offsetLeft;
+            const centerY = ball.offsetTop;
+
+            let angle = 0; 
+            motionInterval = setInterval(() => {
+                const x = centerX + Math.sin(angle) * 15; 
+                const y = centerY; 
+                
+                ball.style.left = x + "px";
+                ball.style.top = y + "px";
+
+                angle += 0.4; 
+            }, 20);
+        }
+    }
+            
+
+        // Gravity & Energy
+        {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const gravitySlider = document.getElementById('gravitySlider');
+            const massSlider = document.getElementById('massSlider');
+            const gravityValue = document.getElementById('gravityValue');
+            const massValue = document.getElementById('massValue');
+            const eqMass = document.getElementById('eqMass');
+            const eqGravity = document.getElementById('eqGravity');
+            const weightDisplay = document.getElementById('weight');
+
+            const energyBar = document.getElementById('energyBar');
+
+            let ball = {
+            x: canvas.width / 2,
+            y: 50,
+            radius: 20,
+            velocity: 0
+            };
+
+            let gravity = parseFloat(gravitySlider.value);
+            let mass = parseFloat(massSlider.value);
+            let animationId;
+            let running = false;
+
+            function updateValues() {
+            gravity = parseFloat(gravitySlider.value);
+            mass = parseFloat(massSlider.value);
+            gravityValue.textContent = gravity;
+            massValue.textContent = mass;
+            eqMass.textContent = mass;
+            eqGravity.textContent = gravity;
+            weightDisplay.textContent = (mass * gravity).toFixed(2);
+            }
+
+            function updateEnergy() {
+            const height = canvas.height - ball.y - ball.radius;
+            const potential = mass * gravity * height;
+            const kinetic = 0.5 * mass * Math.pow(ball.velocity, 2);
+            const totalEnergy = potential + kinetic;
+
+            // Normalize bar (relative to some max energy)
+            const normalized = Math.min(totalEnergy / 5000, 1) * 100;
+            energyBar.style.width = normalized + "%";
+            }
+
+            function drawBall() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'orange';
+            ctx.fill();
+            ctx.closePath();
+            }
+
+            function animate() {
+            if (!running) return;
+            ball.velocity += gravity * 0.02;
+            ball.y += ball.velocity * 0.02;
+
+            if (ball.y + ball.radius > canvas.height) {
+                ball.y = canvas.height - ball.radius;
+                ball.velocity *= -0.6;
+            }
+
+            drawBall();
+            updateEnergy();
+            animationId = requestAnimationFrame(animate);
+            }
+
+            gravitySlider.addEventListener('input', updateValues);
+            massSlider.addEventListener('input', updateValues);
+
+            document.getElementById('startBtn').addEventListener('click', () => {
+            ball.y = 50;
+            ball.velocity = 0;
+            running = true;
+            animate();
+            });
+
+            document.getElementById('stopBtn').addEventListener('click', () => {
+            running = false;
+            cancelAnimationFrame(animationId);
+            });
+
+            document.getElementById('continueBtn').addEventListener('click', () => {
+            if (!running) {
+                running = true;
+                animate();
+            }
+            });
+
+            updateValues();
+            drawBall();
+        }
+
+        // Forces
+        {
+            // balanced & unbalanced
+            {
+                const ball = document.getElementById("forceBall");
+                const statusLabel = document.getElementById("forceStatus");
+                const canvas = document.getElementById("forceCanvas");
+
+                let position = 285;          
+                let F_left = 0;                
+                let F_right = 0;             
+                const step = 50;               
+
+                function clampPos(x) {
+                    const min = 0;
+                    const max = canvas.offsetWidth - ball.offsetWidth;
+                    return Math.max(min, Math.min(max, x));
+                }
+
+                function updateBall() {
+                    const net = F_left - F_right;
+
+                    if (net > 0) {
+                    position = clampPos(position + step);
+                    statusLabel.textContent = "Forces: Unbalanced (Pushed from Left → Moves Right)";
+                    } else if (net < 0) {
+                    position = clampPos(position - step);
+                    statusLabel.textContent = "Forces: Unbalanced (Pushed from Right → Moves Left)";
+                    } else {
+                    statusLabel.textContent = "Forces: Balanced (Equal & Opposite)";
+                    }
+
+                    ball.style.left = position + "px";
+                }
+
+                function applyForce(side) {
+                    if (side === "left") {
+                    F_left = 10;
+                    F_right = 0;
+                    } else if (side === "right") {
+                    F_right = 10;
+                    F_left = 0;
+                    } else if (side === "both") {
+                    F_left = 10;
+                    F_right = 10;
+                    }
+                    updateBall();
+                }
+
+                function resetForces() {
+                    F_left = 0;
+                    F_right = 0;
+                    position = 285;
+                    ball.style.left = position + "px";
+                    statusLabel.textContent = "Forces: Balanced";
+                }
+            }
+            
+            // Effects of forces
+            {
+                const obj = document.getElementById("deformableObject");
+                let motionInterval;
+                let direction = 1; // 1 = يمين ، -1 = شمال
+                let posX = 250;
+                let isMoving = false;
+
+                function deformObject(action) {
+                    if (action === "Shape") {
+                        // تغيير الشكل (تمدد/انضغاط)
+                        obj.style.width = "150px";
+                        obj.style.height = "30px";
+                        obj.textContent = "Deformed!";
+                        setTimeout(() => {
+                            obj.style.width = "100px";
+                            obj.style.height = "40px";
+                            obj.textContent = "Object";
+                        }, 1000);
+                    }
+
+                    else if (action === "Direction") {
+                        // تغيير الاتجاه
+                        direction *= -1;
+                        obj.textContent = (direction === 1 ? "Moving Right ➡️" : "⬅️ Moving Left");
+                    }
+
+                    else if (action === "Start Motion") {
+                        if (!isMoving) {
+                            isMoving = true;
+                            obj.textContent = "Start!";
+                            motionInterval = setInterval(() => {
+                                posX += direction * 5; // سرعة الحركة
+                                obj.style.left = posX + "px";
+
+                                // منع الخروج من حدود الكانفس
+                                if (posX < 10) {
+                                    posX = 10;
+                                    direction = 1;
+                                }
+                                if (posX > 400) {
+                                    posX = 400;
+                                    direction = -1;
+                                }
+                            }, 50);
+                        }
+                    }
+
+                    else if (action === "Stop Motion") {
+                        clearInterval(motionInterval);
+                        isMoving = false;
+                        obj.textContent = "Stopped!";
+                    }
+                }
+
+                function resetShape() {
+                    clearInterval(motionInterval);
+                    isMoving = false;
+                    posX = 250;
+                    direction = 1;
+                    obj.style.left = posX + "px";
+                    obj.style.width = "100px";
+                    obj.style.height = "40px";
+                    obj.textContent = "Object";
+                }
+            }
+        }
+        
+        
+        // Friction
+        {
+            let currentSection = 'static';
+            let animationTimeouts = [];
+            function showFrictionType(type) {
+                // Clear any running animations
+                clearAllTimeouts();
+
+                // Hide all sections
+                document.querySelectorAll('.friction-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Show selected section
+                document.getElementById(`${type}-section`).classList.add('active');
+
+                // Update navigation
+                document.querySelectorAll('.type-nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.closest('.type-nav-btn').classList.add('active');
+
+                currentSection = type;
+
+                // Reset all animations
+                resetAllSections();
+            }
+            function clearAllTimeouts() {
+                animationTimeouts.forEach(timeout => clearTimeout(timeout));
+                animationTimeouts = [];
+            }
+
+            function resetAllSections() {
+                resetStatic();
+                resetSliding();
+                resetRolling();
+                resetFluid();
+            }
+
+            // Static Friction Functions
+        function applyStaticForce(intensity) {
+            clearAllTimeouts();
+            const object = document.getElementById('static-object');
+            const forceIndicator = document.getElementById('static-force');
+            
+            object.style.left = '50px';
+            object.style.transition = 'none';
+
+            const forces = {
+                weak: { text: 'Weak Force Applied - Static Friction Holds', move: '55px', color: 'rgba(255, 193, 7, 0.9)' },
+                medium: { text: 'Medium Force Applied - Still Holding!', move: '75px', color: 'rgba(255, 152, 0, 0.9)' },
+                strong: { text: 'Strong Force - Static Friction Overcome!', move: 'calc(100% - 130px)', color: 'rgba(244, 67, 54, 0.9)' }
+            };
+
+            const force = forces[intensity];
+            forceIndicator.textContent = force.text;
+            forceIndicator.style.background = force.color;
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = intensity === 'strong' ? 'left 2s ease-out' : 'left 0.3s ease-out';
+                object.style.left = force.move;
+            }, 500));
+
+            if (intensity !== 'strong') {
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = 'left 0.3s ease-in';
+                    object.style.left = '50px';
+                    forceIndicator.textContent = 'Force Released - Back to Rest';
+                    forceIndicator.style.background = 'rgba(76, 175, 80, 0.9)';
+                }, 1500));
+            }
+        }
+
+        function resetStatic() {
+            const object = document.getElementById('static-object');
+            const forceIndicator = document.getElementById('static-force');
+            
+            object.style.transition = 'left 0.5s ease';
+            object.style.left = '50px';
+            forceIndicator.textContent = 'No Force Applied';
+            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+        }
+
+        // Sliding Friction Functions
+        function startSliding(surfaceType) {
+            clearAllTimeouts();
+            const object = document.getElementById('sliding-object');
+            const surface = document.getElementById('sliding-surface');
+            const forceIndicator = document.getElementById('sliding-force');
+            
+            object.style.left = '50px';
+            object.style.transition = 'none';
+
+            const surfaces = {
+                rough: { class: 'surface rough', text: 'Sliding on Rough Surface - High Friction', speed: '4s' },
+                smooth: { class: 'surface smooth', text: 'Sliding on Smooth Surface - Medium Friction', speed: '2.5s' },
+                ice: { class: 'surface ice', text: 'Sliding on Ice - Very Low Friction', speed: '1.5s' }
+            };
+
+            const surf = surfaces[surfaceType];
+            surface.className = surf.class;
+            forceIndicator.textContent = surf.text;
+            forceIndicator.style.background = 'rgba(102, 126, 234, 0.9)';
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = `left ${surf.speed} linear`;
+                object.style.left = 'calc(100% - 130px)';
+            }, 100));
+        }
+
+        function resetSliding() {
+            const object = document.getElementById('sliding-object');
+            const surface = document.getElementById('sliding-surface');
+            const forceIndicator = document.getElementById('sliding-force');
+            
+            object.style.transition = 'left 0.5s ease';
+            object.style.left = '50px';
+            surface.className = 'surface';
+            forceIndicator.textContent = 'Ready to Slide';
+            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+        }
+
+        // Rolling Friction Functions
+        function startRolling(type) {
+            clearAllTimeouts();
+            const object = document.getElementById('rolling-object');
+            const wheel = document.getElementById('rolling-wheel');
+            const forceIndicator = document.getElementById('rolling-force');
+            
+            object.style.left = '50px';
+            object.style.transition = 'none';
+            wheel.textContent = '';
+            wheel.style.transform = 'rotate(0deg)';
+
+            if (type === 'ball') {
+                wheel.className = 'sphere';  
+                forceIndicator.textContent = 'Ball Rolling - Very Low Friction';
+            } else {
+                wheel.className = 'wheel';
+                forceIndicator.textContent = 'Wheel Rolling - Minimal Resistance';
+            }
+
+            forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = 'left 3s ease-out';
+                wheel.style.transition = 'transform 3s ease-out';
+                object.style.left = 'calc(100% - 130px)';
+                wheel.style.transform = 'rotate(1080deg)';
+            }, 100));
+        }
+
+
+        function compareRollingSliding() {
+            clearAllTimeouts();
+            const object = document.getElementById('rolling-object');
+            const wheel = document.getElementById('rolling-wheel');
+            const forceIndicator = document.getElementById('rolling-force');
+            
+            // First show sliding
+            object.style.left = '50px';
+            object.style.transition = 'none';
+            wheel.className = 'block';
+            wheel.textContent = 'SLIDING';
+            wheel.style.transform = 'none';
+            forceIndicator.textContent = 'Sliding Motion - High Friction';
+            forceIndicator.style.background = 'rgba(255, 107, 107, 0.9)';
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = 'left 4s linear';
+                object.style.left = 'calc(100% - 130px)';
+            }, 500));
+
+            // Then reset and show rolling
+            animationTimeouts.push(setTimeout(() => {
+                object.style.left = '50px';
+                object.style.transition = 'none';
+                wheel.className = 'wheel';
+                wheel.textContent = '';
+                forceIndicator.textContent = 'Rolling Motion - Low Friction';
+                forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
+            }, 5000));
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = 'left 2s ease-out';
+                wheel.style.transition = 'transform 2s ease-out';
+                object.style.left = 'calc(100% - 130px)';
+                wheel.style.transform = 'rotate(720deg)';
+            }, 5500));
+        }
+
+        function resetRolling() {
+            const object = document.getElementById('rolling-object');
+            const wheel = document.getElementById('rolling-wheel');
+            const forceIndicator = document.getElementById('rolling-force');
+            
+            object.style.transition = 'left 0.5s ease';
+            object.style.left = '50px';
+            wheel.className = 'wheel';
+            wheel.style.transition = 'transform 0.5s ease';
+            wheel.style.transform = 'rotate(0deg)';
+            wheel.textContent = '';
+            forceIndicator.textContent = 'Ready to Roll';
+            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+        }
+
+        // Fluid Friction Functions
+        function moveInFluid(fluid, speed) {
+            clearAllTimeouts();
+            const object = document.getElementById('fluid-object');
+            const surface = document.getElementById('fluid-surface');
+            const forceIndicator = document.getElementById('fluid-force');
+            const sphere = document.getElementById('fluid-sphere');
+            
+            object.style.left = '50px';
+            object.style.transition = 'none';
+
+            const scenarios = {
+                'air-slow': { surface: 'surface', text: 'Slow Motion in Air - Low Drag', speed: '4s', resistance: 'low' },
+                'air-fast': { surface: 'surface', text: 'Fast Motion in Air - Higher Drag', speed: '1.5s', resistance: 'medium' },
+                'water-slow': { surface: 'surface water', text: 'Slow Motion in Water - Medium Drag', speed: '5s', resistance: 'high' },
+                'water-fast': { surface: 'surface water', text: 'Fast Motion in Water - High Drag', speed: '3s', resistance: 'very-high' }
+            };
+
+            const scenario = scenarios[`${fluid}-${speed}`];
+            surface.className = scenario.surface;
+            forceIndicator.textContent = scenario.text;
+            
+            const colors = {
+                low: 'rgba(76, 175, 80, 0.9)',
+                medium: 'rgba(255, 193, 7, 0.9)',
+                high: 'rgba(255, 152, 0, 0.9)',
+                'very-high': 'rgba(244, 67, 54, 0.9)'
+            };
+            
+            forceIndicator.style.background = colors[scenario.resistance];
+
+            // Add turbulence effect for high speeds
+            if (speed === 'fast') {
+                sphere.style.animation = 'shake 0.1s infinite';
+            } else {
+                sphere.style.animation = 'none';
+            }
+
+            animationTimeouts.push(setTimeout(() => {
+                object.style.transition = `left ${scenario.speed} cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                object.style.left = 'calc(100% - 130px)';
+            }, 100));
+        }
+
+        function resetFluid() {
+            const object = document.getElementById('fluid-object');
+            const surface = document.getElementById('fluid-surface');
+            const forceIndicator = document.getElementById('fluid-force');
+            const sphere = document.getElementById('fluid-sphere');
+            
+            object.style.transition = 'left 0.5s ease';
+            object.style.left = '50px';
+            surface.className = 'surface';
+            sphere.style.animation = 'none';
+            forceIndicator.textContent = 'Ready to Move Through Fluid';
+            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+        }
+
+
+        // Add CSS for shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-2px); }
+                75% { transform: translateX(2px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                const types = ['static', 'sliding', 'rolling', 'fluid'];
+                const currentIndex = types.indexOf(currentSection);
+                
+                if (e.key === 'ArrowRight' && currentIndex < types.length - 1) {
+                    showFrictionType(types[currentIndex + 1]);
+                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    showFrictionType(types[currentIndex - 1]);
+                }
+            });
+
+            // Add hover effects
+            document.querySelectorAll('.comparison-card, .example-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Smooth scroll to top when changing sections
+            document.querySelectorAll('.type-nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            // Low & High Friction
+            // {
+            //     let ball = document.getElementById("ball");
+            //     let expression = document.getElementById("expression");
+            //     const msg = document.getElementById("message");
+            //     let interval;
+                
+
+            //     function animateBall(type) {
+            //     resetBall();
+            //     let pos = 120;
+            //     let speed = (type === "rough") ? 2 : 6; // rough = slow, smooth = fast
+            //     expression.textContent = (type === "rough") ? "😓" : "😊";
+            //     msg.textContent = type === 'rough' 
+            //     ? "🧱 Rough surface → High friction → Ball moves slowly" 
+            //     : "✨ Smooth surface → Low friction → Ball moves faster";
+
+            //     interval = setInterval(() => {
+            //         if (pos < 700) {
+            //         pos += speed;
+            //         ball.style.left = pos + "px";
+            //         } else {
+            //         clearInterval(interval);
+            //         }
+            //     }, 50);
+            //     }
+
+            //     function resetBall() {
+            //     clearInterval(interval);
+            //     ball.style.left = "120px";
+            //     expression.textContent = "🤔";
+            //     msg.textContent = "👇 Try a surface to learn about friction!";
+            //     }
+
+                
+            // }
+        } 
+
+
+
+        
+    </script>
