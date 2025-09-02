@@ -455,7 +455,7 @@
             color: #333;
         }
 
-        .friction-types-nav {
+        .friction-types-nav, .simple-machine-nav {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 15px;
@@ -698,6 +698,232 @@
             gap: 15px;
         }
 
+        /*  Lever  */
+        .lever-container {
+            position: relative;
+            width: 600px;
+            height: 200px;
+            margin: auto;
+            border-top: 4px solid #444;
+        }
+        .bar {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: #888;
+            border-radius: 5px;
+        }
+        .object_lever {
+            position: absolute;
+            top: 40px;
+            width: 40px;
+            height: 40px;
+            background: tomato;
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+        .force { background: lightblue; }
+        .fulcrum {
+            background: gold;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            width: 40px;
+            height: 40px;
+            top: 90px;
+        }
+        .slider {
+            width: 100px;
+            margin: 20px auto;
+            display: block;
+        }
+        #result_lever{
+            position: absolute;
+            bottom: 11%;
+            border: 3px solid gray;
+            border-radius: 11px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: green;
+            background: #9f9e9e00;
+        }
+
+        /* Pulley */
+
+        .pulley-system {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .animation-container {
+            width: 100%;
+            height: 300px;
+            background-color: #fff;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #2ecc71;
+            background: linear-gradient(180deg, #aed6f1 70%, #fef9e7 30%);
+        }
+        .pulley-types {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 15px;
+        }
+        
+        .pulley-card {
+            text-align: center;
+            padding: 20px;
+            background-color: #f1c40f;
+            border-radius: 15px;
+            width: 220px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .pulley-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pulley-card i {
+            font-size: 40px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .info-box {
+            background-color: #d6eaf8;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #3498db;
+        }
+        
+        /* Drawing elements */
+        .ceiling {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: #7f8c8d;
+        }
+        
+        .pulley-wheel {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 50%;
+            border: 5px solid #2c3e50;
+        }
+        
+        .rope {
+            position: absolute;
+            width: 8px;
+            background: #ecf0f1;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .weight {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #e74c3c;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .controls_pulley {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        .person {
+            position: absolute;
+            width: 40px;
+            height: 80px;
+            bottom: 0;
+        }
+        
+        .person-head {
+            width: 30px;
+            height: 30px;
+            background: #ffd166;
+            border-radius: 50%;
+            margin: 0 auto;
+        }
+        
+        .person-body {
+            width: 20px;
+            height: 50px;
+            background: #3498db;
+            border-radius: 5px;
+            margin: 0 auto;
+        }
+        
+        .effort-value {
+            position: absolute;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .fixed-pulley {
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .movable-pulley {
+            top: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .compound-pulley-1 {
+            top: 40px;
+            left: 40%;
+        }
+        
+        .compound-pulley-2 {
+            top: 150px;
+            left: 40%;
+        }
+
+        @keyframes lift {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+        
+        @keyframes pull {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        .lifting {
+            animation: lift 2s forwards;
+        }
+        
+        .pulling {
+            animation: pull 0.5s infinite alternate;
+        }
+
 
         @media (max-width: 768px) {
             .container {
@@ -716,6 +942,7 @@
                 height: 200px;
             }
         }
+        
 
 
     </style>
@@ -1020,115 +1247,142 @@
 
         <!-- Simple Machines -->
         <div class="lesson" id="lesson5">
-            <div class="nav-tabs">
-                <div class="nav-tab" data-target="simulation">Interactive Simulation</div>
-            </div>
-            <div class="content">
-            <!-- Introduction -->
-            
-            <!-- Class 1 Levers -->
-            <div class="tab-content" id="class1">
-                <h2 class="section-title">Class 1 Levers: Fulcrum in the Middle</h2>
-                
-                <div class="explanation">
-                    <p>In a class 1 lever, the fulcrum is located between the effort and the load. This type of lever can change the direction of force and provide mechanical advantage depending on the position of the fulcrum.</p>
-                    
-                    <div class="law">
-                        <h3>Characteristics of Class 1 Levers</h3>
-                        <p>• Fulcrum between effort and load</p>
-                        <p>• Can multiply force or distance</p>
-                        <p>• Changes direction of applied force</p>
-                    </div>
+           <div class="simple-machine-nav">
+                <div class="type-nav-btn active" onclick="showMachineType('lever')">
+                    <h3>Levers</h3>
+                    <p>It changes the amount of force needed.</p>
                 </div>
-                
-                <div class="simulation">
-                    <h3 class="simulation-title">Class 1 Lever Simulation</h3>
-                    <div class="canvas-container">
-                        <canvas id="class1Canvas" width="800" height="300"></canvas>
-                    </div>
+                <div class="type-nav-btn" onclick="showMachineType('pulley')">
+                    <h3>Pulley</h3>
+                    <p>Resistance during sliding</p>
+                </div>
+                <div class="type-nav-btn" onclick="showMachineType('inclined')">
+                    <h3>Inclined</h3>
+                    <p>Resistance during rolling</p>
                 </div>
             </div>
-            
-            <!-- Class 2 Levers -->
-            <div class="tab-content" id="class2">
-                <h2 class="section-title">Class 2 Levers: Load in the Middle</h2>
-                
-                <div class="simulation">
-                    <h3 class="simulation-title">Class 2 Lever Simulation</h3>
-                    <div class="canvas-container">
-                        <canvas id="class2Canvas" width="800" height="300"></canvas>
+
+
+
+            <div class="main-content">
+                <!-- lever Section -->
+                <div class="friction-section active" id="lever-section">
+                    <div class="content-grid">
+                        <h2>Explore the 3 Classes of Levers</h2>
+                        <div class="lever-container">
+                            <div class="bar"></div>
+                            <div id="fulcrum" class="object_lever fulcrum"></div>
+                            <div id="load" class="object_lever" style="background: tomato;"></div>
+                            <div id="force" class="object_lever force"></div>
+                        </div>
+                        <div style="display: flex; margin-bottom: 30px; justify-content: space-evenly;">
+                            <div>
+                                <label style="border: 1px solid gray;
+                                border-radius: 13px;
+                                background-color: #ffd700;
+                                padding: 11px;
+                                font-weight: 700;">Move Fulcrum</label>
+                                <input type="range" id="fulcrumSlider" min="50" max="550" value="300" class="slider">
+                            </div>
+                            
+                            <div>
+                                <label style="border: 1px solid gray;
+                                    border-radius: 13px;
+                                    background-color: #ff6347;
+                                    padding: 11px;
+                                    font-weight: 700;">Move Load</label>
+                                <input type="range" id="loadSlider" min="50" max="550" value="200" class="slider">
+                            </div>
+                        
+                            <div>
+                                <label style="border: 1px solid gray;
+                                    border-radius: 13px;
+                                    background-color: #add8e6;
+                                    padding: 11px;
+                                    font-weight: 700;">Move Force</label>
+                                <input type="range" id="forceSlider" min="50" max="550" value="400" class="slider">
+                            </div>
+                        
+                        </div>
+  
+
+                        <button style="font-size: 16px;
+                            width: 45%;
+                            right: 6%;
+                            position: absolute;
+                            bottom: 11%;
+                            font-weight: 600;" onclick="checkClass()">Check Lever Class</button>
+                        <p id="result_lever"></p>
                     </div>
                 </div>
-            </div>
-            
-            <!-- Class 3 Levers -->
-            <div class="tab-content" id="class3">
-                <h2 class="section-title">Class 3 Levers: Effort in the Middle</h2>
-                <div class="simulation">
-                    <h3 class="simulation-title">Class 3 Lever Simulation</h3>
-                    <div class="canvas-container">
-                        <canvas id="class3Canvas" width="800" height="300"></canvas>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Interactive Simulation -->
-            <div class="tab-content" id="simulation">
-                <h2 class="section-title">Interactive Lever Simulation</h2>
-                
-                <div class="explanation">
-                    <p>Use the controls below to change the lever class and see how the position of the fulcrum affects the force required to balance the load.</p>
-                </div>
-                
-                <div class="simulation">
-                    <h3 class="simulation-title">Interactive Lever Simulation</h3>
-                    <div class="canvas-container">
-                        <canvas id="interactiveCanvas" width="800" height="300"></canvas>
-                    </div>
-                    
-                    <div class="controls">
-                        <div class="input-control">
-                            <label for="leverClass">Lever Class:</label>
-                            <select id="leverClass">
-                                <option value="class1">Class 1 - Fulcrum in the Middle</option>
-                                <option value="class2">Class 2 - Load in the Middle</option>
-                                <option value="class3">Class 3 - Effort in the Middle</option>
-                            </select>
+
+                <!-- Pulley Section -->
+                <div class="friction-section" id="pulley-section">
+                    <div class="content-grid">
+                        
+                        <div class="pulley-system">                            
+                            <div class="animation-container" id="animationContainer">
+                                <!-- Pulley elements will be added via JavaScript -->
+                                <div class="ceiling"></div>
+                            </div>
+                            
+                            <div class="controls_pulley">
+                                <button onclick="changePulleyType('fixed')">
+                                    <i class="fas fa-puzzle-piece"></i> Fixed Pulley
+                                </button>
+                                <button onclick="changePulleyType('movable')">
+                                    <i class="fas fa-arrows-alt-v"></i> Movable Pulley
+                                </button>
+                                <button onclick="changePulleyType('compound')">
+                                    <i class="fas fa-link"></i> Compound System
+                                </button>
+                                <button onclick="liftLoad()">
+                                    <i class="fas fa-arrow-up"></i> Lift Load
+                                </button>
+                                <button onclick="resetAnimation()">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                            
+                            <div class="info-box">
+                                <h3>About the Current System:</h3>
+                                <p id="pulleyInfo">Choose a pulley type to see how it works!</p>
+                                <p id="effortInfo">Effort Required: --</p>
+                            </div>
                         </div>
                         
-                        <div class="input-control">
-                            <label for="fulcrumPos">Fulcrum Position:</label>
-                            <input type="range" id="fulcrumPos" min="0.2" max="0.8" step="0.01" value="0.5">
-                            <span class="value-display" id="fulcrumValue">0.5</span>
-                        </div>
-                        
-                        <div class="input-control">
-                            <label for="effortForce">Effort Force (N):</label>
-                            <input type="range" id="effortForce" min="10" max="100" step="1" value="50">
-                            <span class="value-display" id="effortValue">50</span>
-                        </div>
-                    </div>
-                    
-                    <div class="results">
-                        <div class="result-item">
-                            <div>Effort Arm</div>
-                            <div class="result-value" id="effortArm">2.5 m</div>
-                        </div>
-                        <div class="result-item">
-                            <div>Load Arm</div>
-                            <div class="result-value" id="loadArm">2.5 m</div>
-                        </div>
-                        <div class="result-item">
-                            <div>Balanced Load</div>
-                            <div class="result-value" id="loadValue">50 N</div>
-                        </div>
-                        <div class="result-item">
-                            <div>Mechanical Advantage</div>
-                            <div class="result-value" id="mechanicalAdvantage">1.0</div>
+                        <div class="pulley-types">
+                            <div class="pulley-card">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <h3>Fixed Pulley</h3>
+                                <p>Changes direction only</p>
+                                <p>Distance: 1:1</p>
+                            </div>
+                            <div class="pulley-card">
+                                <i class="fas fa-arrows-alt-v"></i>
+                                <h3>Movable Pulley</h3>
+                                <p>Halves the effort</p>
+                                <p>Distance: 2:1</p>
+                            </div>
+                            <div class="pulley-card">
+                                <i class="fas fa-link"></i>
+                                <h3>Compound System</h3>
+                                <p>Quarters the effort</p>
+                                <p>Distance: 4:1</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+
+                <!-- Inclined Section -->
+                <div class="friction-section" id="inclined-section">
+                    <div class="content-grid">
+                        <h1>Inclined</h1>
+                    </div>
+                </div>
+
             </div>
+
         </div>
 
 
@@ -1551,328 +1805,612 @@
             }
 
             // Static Friction Functions
-        function applyStaticForce(intensity) {
-            clearAllTimeouts();
-            const object = document.getElementById('static-object');
-            const forceIndicator = document.getElementById('static-force');
-            
-            object.style.left = '50px';
-            object.style.transition = 'none';
-
-            const forces = {
-                weak: { text: 'Weak Force Applied - Static Friction Holds', move: '55px', color: 'rgba(255, 193, 7, 0.9)' },
-                medium: { text: 'Medium Force Applied - Still Holding!', move: '75px', color: 'rgba(255, 152, 0, 0.9)' },
-                strong: { text: 'Strong Force - Static Friction Overcome!', move: 'calc(100% - 130px)', color: 'rgba(244, 67, 54, 0.9)' }
-            };
-
-            const force = forces[intensity];
-            forceIndicator.textContent = force.text;
-            forceIndicator.style.background = force.color;
-
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = intensity === 'strong' ? 'left 2s ease-out' : 'left 0.3s ease-out';
-                object.style.left = force.move;
-            }, 500));
-
-            if (intensity !== 'strong') {
-                animationTimeouts.push(setTimeout(() => {
-                    object.style.transition = 'left 0.3s ease-in';
-                    object.style.left = '50px';
-                    forceIndicator.textContent = 'Force Released - Back to Rest';
-                    forceIndicator.style.background = 'rgba(76, 175, 80, 0.9)';
-                }, 1500));
-            }
-        }
-
-        function resetStatic() {
-            const object = document.getElementById('static-object');
-            const forceIndicator = document.getElementById('static-force');
-            
-            object.style.transition = 'left 0.5s ease';
-            object.style.left = '50px';
-            forceIndicator.textContent = 'No Force Applied';
-            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
-        }
-
-        // Sliding Friction Functions
-        function startSliding(surfaceType) {
-            clearAllTimeouts();
-            const object = document.getElementById('sliding-object');
-            const surface = document.getElementById('sliding-surface');
-            const forceIndicator = document.getElementById('sliding-force');
-            
-            object.style.left = '50px';
-            object.style.transition = 'none';
-
-            const surfaces = {
-                rough: { class: 'surface rough', text: 'Sliding on Rough Surface - High Friction', speed: '4s' },
-                smooth: { class: 'surface smooth', text: 'Sliding on Smooth Surface - Medium Friction', speed: '2.5s' },
-                ice: { class: 'surface ice', text: 'Sliding on Ice - Very Low Friction', speed: '1.5s' }
-            };
-
-            const surf = surfaces[surfaceType];
-            surface.className = surf.class;
-            forceIndicator.textContent = surf.text;
-            forceIndicator.style.background = 'rgba(102, 126, 234, 0.9)';
-
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = `left ${surf.speed} linear`;
-                object.style.left = 'calc(100% - 130px)';
-            }, 100));
-        }
-
-        function resetSliding() {
-            const object = document.getElementById('sliding-object');
-            const surface = document.getElementById('sliding-surface');
-            const forceIndicator = document.getElementById('sliding-force');
-            
-            object.style.transition = 'left 0.5s ease';
-            object.style.left = '50px';
-            surface.className = 'surface';
-            forceIndicator.textContent = 'Ready to Slide';
-            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
-        }
-
-        // Rolling Friction Functions
-        function startRolling(type) {
-            clearAllTimeouts();
-            const object = document.getElementById('rolling-object');
-            const wheel = document.getElementById('rolling-wheel');
-            const forceIndicator = document.getElementById('rolling-force');
-            
-            object.style.left = '50px';
-            object.style.transition = 'none';
-            wheel.textContent = '';
-            wheel.style.transform = 'rotate(0deg)';
-
-            if (type === 'ball') {
-                wheel.className = 'sphere';  
-                forceIndicator.textContent = 'Ball Rolling - Very Low Friction';
-            } else {
-                wheel.className = 'wheel';
-                forceIndicator.textContent = 'Wheel Rolling - Minimal Resistance';
-            }
-
-            forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
-
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = 'left 3s ease-out';
-                wheel.style.transition = 'transform 3s ease-out';
-                object.style.left = 'calc(100% - 130px)';
-                wheel.style.transform = 'rotate(1080deg)';
-            }, 100));
-        }
-
-
-        function compareRollingSliding() {
-            clearAllTimeouts();
-            const object = document.getElementById('rolling-object');
-            const wheel = document.getElementById('rolling-wheel');
-            const forceIndicator = document.getElementById('rolling-force');
-            
-            // First show sliding
-            object.style.left = '50px';
-            object.style.transition = 'none';
-            wheel.className = 'block';
-            wheel.textContent = 'SLIDING';
-            wheel.style.transform = 'none';
-            forceIndicator.textContent = 'Sliding Motion - High Friction';
-            forceIndicator.style.background = 'rgba(255, 107, 107, 0.9)';
-
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = 'left 4s linear';
-                object.style.left = 'calc(100% - 130px)';
-            }, 500));
-
-            // Then reset and show rolling
-            animationTimeouts.push(setTimeout(() => {
+            function applyStaticForce(intensity) {
+                clearAllTimeouts();
+                const object = document.getElementById('static-object');
+                const forceIndicator = document.getElementById('static-force');
+                
                 object.style.left = '50px';
                 object.style.transition = 'none';
-                wheel.className = 'wheel';
-                wheel.textContent = '';
-                forceIndicator.textContent = 'Rolling Motion - Low Friction';
-                forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
-            }, 5000));
 
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = 'left 2s ease-out';
-                wheel.style.transition = 'transform 2s ease-out';
-                object.style.left = 'calc(100% - 130px)';
-                wheel.style.transform = 'rotate(720deg)';
-            }, 5500));
-        }
+                const forces = {
+                    weak: { text: 'Weak Force Applied - Static Friction Holds', move: '55px', color: 'rgba(255, 193, 7, 0.9)' },
+                    medium: { text: 'Medium Force Applied - Still Holding!', move: '75px', color: 'rgba(255, 152, 0, 0.9)' },
+                    strong: { text: 'Strong Force - Static Friction Overcome!', move: 'calc(100% - 130px)', color: 'rgba(244, 67, 54, 0.9)' }
+                };
 
-        function resetRolling() {
-            const object = document.getElementById('rolling-object');
-            const wheel = document.getElementById('rolling-wheel');
-            const forceIndicator = document.getElementById('rolling-force');
-            
-            object.style.transition = 'left 0.5s ease';
-            object.style.left = '50px';
-            wheel.className = 'wheel';
-            wheel.style.transition = 'transform 0.5s ease';
-            wheel.style.transform = 'rotate(0deg)';
-            wheel.textContent = '';
-            forceIndicator.textContent = 'Ready to Roll';
-            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
-        }
+                const force = forces[intensity];
+                forceIndicator.textContent = force.text;
+                forceIndicator.style.background = force.color;
 
-        // Fluid Friction Functions
-        function moveInFluid(fluid, speed) {
-            clearAllTimeouts();
-            const object = document.getElementById('fluid-object');
-            const surface = document.getElementById('fluid-surface');
-            const forceIndicator = document.getElementById('fluid-force');
-            const sphere = document.getElementById('fluid-sphere');
-            
-            object.style.left = '50px';
-            object.style.transition = 'none';
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = intensity === 'strong' ? 'left 2s ease-out' : 'left 0.3s ease-out';
+                    object.style.left = force.move;
+                }, 500));
 
-            const scenarios = {
-                'air-slow': { surface: 'surface', text: 'Slow Motion in Air - Low Drag', speed: '4s', resistance: 'low' },
-                'air-fast': { surface: 'surface', text: 'Fast Motion in Air - Higher Drag', speed: '1.5s', resistance: 'medium' },
-                'water-slow': { surface: 'surface water', text: 'Slow Motion in Water - Medium Drag', speed: '5s', resistance: 'high' },
-                'water-fast': { surface: 'surface water', text: 'Fast Motion in Water - High Drag', speed: '3s', resistance: 'very-high' }
-            };
-
-            const scenario = scenarios[`${fluid}-${speed}`];
-            surface.className = scenario.surface;
-            forceIndicator.textContent = scenario.text;
-            
-            const colors = {
-                low: 'rgba(76, 175, 80, 0.9)',
-                medium: 'rgba(255, 193, 7, 0.9)',
-                high: 'rgba(255, 152, 0, 0.9)',
-                'very-high': 'rgba(244, 67, 54, 0.9)'
-            };
-            
-            forceIndicator.style.background = colors[scenario.resistance];
-
-            // Add turbulence effect for high speeds
-            if (speed === 'fast') {
-                sphere.style.animation = 'shake 0.1s infinite';
-            } else {
-                sphere.style.animation = 'none';
-            }
-
-            animationTimeouts.push(setTimeout(() => {
-                object.style.transition = `left ${scenario.speed} cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
-                object.style.left = 'calc(100% - 130px)';
-            }, 100));
-        }
-
-        function resetFluid() {
-            const object = document.getElementById('fluid-object');
-            const surface = document.getElementById('fluid-surface');
-            const forceIndicator = document.getElementById('fluid-force');
-            const sphere = document.getElementById('fluid-sphere');
-            
-            object.style.transition = 'left 0.5s ease';
-            object.style.left = '50px';
-            surface.className = 'surface';
-            sphere.style.animation = 'none';
-            forceIndicator.textContent = 'Ready to Move Through Fluid';
-            forceIndicator.style.background = 'rgba(0,0,0,0.8)';
-        }
-
-
-        // Add CSS for shake animation
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes shake {
-                0%, 100% { transform: translateX(0); }
-                25% { transform: translateX(-2px); }
-                75% { transform: translateX(2px); }
-            }
-        `;
-        document.head.appendChild(style);
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add keyboard navigation
-            document.addEventListener('keydown', function(e) {
-                const types = ['static', 'sliding', 'rolling', 'fluid'];
-                const currentIndex = types.indexOf(currentSection);
-                
-                if (e.key === 'ArrowRight' && currentIndex < types.length - 1) {
-                    showFrictionType(types[currentIndex + 1]);
-                } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
-                    showFrictionType(types[currentIndex - 1]);
+                if (intensity !== 'strong') {
+                    animationTimeouts.push(setTimeout(() => {
+                        object.style.transition = 'left 0.3s ease-in';
+                        object.style.left = '50px';
+                        forceIndicator.textContent = 'Force Released - Back to Rest';
+                        forceIndicator.style.background = 'rgba(76, 175, 80, 0.9)';
+                    }, 1500));
                 }
-            });
+            }
 
-            // Add hover effects
-            document.querySelectorAll('.comparison-card, .example-card').forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-8px) scale(1.02)';
-                });
+            function resetStatic() {
+                const object = document.getElementById('static-object');
+                const forceIndicator = document.getElementById('static-force');
                 
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
+                object.style.transition = 'left 0.5s ease';
+                object.style.left = '50px';
+                forceIndicator.textContent = 'No Force Applied';
+                forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+            }
+
+            // Sliding Friction Functions
+            function startSliding(surfaceType) {
+                clearAllTimeouts();
+                const object = document.getElementById('sliding-object');
+                const surface = document.getElementById('sliding-surface');
+                const forceIndicator = document.getElementById('sliding-force');
+                
+                object.style.left = '50px';
+                object.style.transition = 'none';
+
+                const surfaces = {
+                    rough: { class: 'surface rough', text: 'Sliding on Rough Surface - High Friction', speed: '4s' },
+                    smooth: { class: 'surface smooth', text: 'Sliding on Smooth Surface - Medium Friction', speed: '2.5s' },
+                    ice: { class: 'surface ice', text: 'Sliding on Ice - Very Low Friction', speed: '1.5s' }
+                };
+
+                const surf = surfaces[surfaceType];
+                surface.className = surf.class;
+                forceIndicator.textContent = surf.text;
+                forceIndicator.style.background = 'rgba(102, 126, 234, 0.9)';
+
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = `left ${surf.speed} linear`;
+                    object.style.left = 'calc(100% - 130px)';
+                }, 100));
+            }
+
+            function resetSliding() {
+                const object = document.getElementById('sliding-object');
+                const surface = document.getElementById('sliding-surface');
+                const forceIndicator = document.getElementById('sliding-force');
+                
+                object.style.transition = 'left 0.5s ease';
+                object.style.left = '50px';
+                surface.className = 'surface';
+                forceIndicator.textContent = 'Ready to Slide';
+                forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+            }
+
+            // Rolling Friction Functions
+            function startRolling(type) {
+                clearAllTimeouts();
+                const object = document.getElementById('rolling-object');
+                const wheel = document.getElementById('rolling-wheel');
+                const forceIndicator = document.getElementById('rolling-force');
+                
+                object.style.left = '50px';
+                object.style.transition = 'none';
+                wheel.textContent = '';
+                wheel.style.transform = 'rotate(0deg)';
+
+                if (type === 'ball') {
+                    wheel.className = 'sphere';  
+                    forceIndicator.textContent = 'Ball Rolling - Very Low Friction';
+                } else {
+                    wheel.className = 'wheel';
+                    forceIndicator.textContent = 'Wheel Rolling - Minimal Resistance';
+                }
+
+                forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
+
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = 'left 3s ease-out';
+                    wheel.style.transition = 'transform 3s ease-out';
+                    object.style.left = 'calc(100% - 130px)';
+                    wheel.style.transform = 'rotate(1080deg)';
+                }, 100));
+            }
+
+
+            function compareRollingSliding() {
+                clearAllTimeouts();
+                const object = document.getElementById('rolling-object');
+                const wheel = document.getElementById('rolling-wheel');
+                const forceIndicator = document.getElementById('rolling-force');
+                
+                // First show sliding
+                object.style.left = '50px';
+                object.style.transition = 'none';
+                wheel.className = 'block';
+                wheel.textContent = 'SLIDING';
+                wheel.style.transform = 'none';
+                forceIndicator.textContent = 'Sliding Motion - High Friction';
+                forceIndicator.style.background = 'rgba(255, 107, 107, 0.9)';
+
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = 'left 4s linear';
+                    object.style.left = 'calc(100% - 130px)';
+                }, 500));
+
+                // Then reset and show rolling
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.left = '50px';
+                    object.style.transition = 'none';
+                    wheel.className = 'wheel';
+                    wheel.textContent = '';
+                    forceIndicator.textContent = 'Rolling Motion - Low Friction';
+                    forceIndicator.style.background = 'rgba(78, 205, 196, 0.9)';
+                }, 5000));
+
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = 'left 2s ease-out';
+                    wheel.style.transition = 'transform 2s ease-out';
+                    object.style.left = 'calc(100% - 130px)';
+                    wheel.style.transform = 'rotate(720deg)';
+                }, 5500));
+            }
+
+            function resetRolling() {
+                const object = document.getElementById('rolling-object');
+                const wheel = document.getElementById('rolling-wheel');
+                const forceIndicator = document.getElementById('rolling-force');
+                
+                object.style.transition = 'left 0.5s ease';
+                object.style.left = '50px';
+                wheel.className = 'wheel';
+                wheel.style.transition = 'transform 0.5s ease';
+                wheel.style.transform = 'rotate(0deg)';
+                wheel.textContent = '';
+                forceIndicator.textContent = 'Ready to Roll';
+                forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+            }
+
+            // Fluid Friction Functions
+            function moveInFluid(fluid, speed) {
+                clearAllTimeouts();
+                const object = document.getElementById('fluid-object');
+                const surface = document.getElementById('fluid-surface');
+                const forceIndicator = document.getElementById('fluid-force');
+                const sphere = document.getElementById('fluid-sphere');
+                
+                object.style.left = '50px';
+                object.style.transition = 'none';
+
+                const scenarios = {
+                    'air-slow': { surface: 'surface', text: 'Slow Motion in Air - Low Drag', speed: '4s', resistance: 'low' },
+                    'air-fast': { surface: 'surface', text: 'Fast Motion in Air - Higher Drag', speed: '1.5s', resistance: 'medium' },
+                    'water-slow': { surface: 'surface water', text: 'Slow Motion in Water - Medium Drag', speed: '5s', resistance: 'high' },
+                    'water-fast': { surface: 'surface water', text: 'Fast Motion in Water - High Drag', speed: '3s', resistance: 'very-high' }
+                };
+
+                const scenario = scenarios[`${fluid}-${speed}`];
+                surface.className = scenario.surface;
+                forceIndicator.textContent = scenario.text;
+                
+                const colors = {
+                    low: 'rgba(76, 175, 80, 0.9)',
+                    medium: 'rgba(255, 193, 7, 0.9)',
+                    high: 'rgba(255, 152, 0, 0.9)',
+                    'very-high': 'rgba(244, 67, 54, 0.9)'
+                };
+                
+                forceIndicator.style.background = colors[scenario.resistance];
+
+                // Add turbulence effect for high speeds
+                if (speed === 'fast') {
+                    sphere.style.animation = 'shake 0.1s infinite';
+                } else {
+                    sphere.style.animation = 'none';
+                }
+
+                animationTimeouts.push(setTimeout(() => {
+                    object.style.transition = `left ${scenario.speed} cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+                    object.style.left = 'calc(100% - 130px)';
+                }, 100));
+            }
+
+            function resetFluid() {
+                const object = document.getElementById('fluid-object');
+                const surface = document.getElementById('fluid-surface');
+                const forceIndicator = document.getElementById('fluid-force');
+                const sphere = document.getElementById('fluid-sphere');
+                
+                object.style.transition = 'left 0.5s ease';
+                object.style.left = '50px';
+                surface.className = 'surface';
+                sphere.style.animation = 'none';
+                forceIndicator.textContent = 'Ready to Move Through Fluid';
+                forceIndicator.style.background = 'rgba(0,0,0,0.8)';
+            }
+
+
+            // Add CSS for shake animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-2px); }
+                    75% { transform: translateX(2px); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Initialize
+            document.addEventListener('DOMContentLoaded', function() {
+                // Add keyboard navigation
+                document.addEventListener('keydown', function(e) {
+                    const types = ['static', 'sliding', 'rolling', 'fluid'];
+                    const currentIndex = types.indexOf(currentSection);
+                    
+                    if (e.key === 'ArrowRight' && currentIndex < types.length - 1) {
+                        showFrictionType(types[currentIndex + 1]);
+                    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                        showFrictionType(types[currentIndex - 1]);
+                    }
+                });
+
+                // Add hover effects
+                document.querySelectorAll('.comparison-card, .example-card').forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-8px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+
+                // Smooth scroll to top when changing sections
+                document.querySelectorAll('.type-nav-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
                 });
             });
-
-            // Smooth scroll to top when changing sections
-            document.querySelectorAll('.type-nav-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                });
-            });
-        });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            // Low & High Friction
-            // {
-            //     let ball = document.getElementById("ball");
-            //     let expression = document.getElementById("expression");
-            //     const msg = document.getElementById("message");
-            //     let interval;
-                
-
-            //     function animateBall(type) {
-            //     resetBall();
-            //     let pos = 120;
-            //     let speed = (type === "rough") ? 2 : 6; // rough = slow, smooth = fast
-            //     expression.textContent = (type === "rough") ? "😓" : "😊";
-            //     msg.textContent = type === 'rough' 
-            //     ? "🧱 Rough surface → High friction → Ball moves slowly" 
-            //     : "✨ Smooth surface → Low friction → Ball moves faster";
-
-            //     interval = setInterval(() => {
-            //         if (pos < 700) {
-            //         pos += speed;
-            //         ball.style.left = pos + "px";
-            //         } else {
-            //         clearInterval(interval);
-            //         }
-            //     }, 50);
-            //     }
-
-            //     function resetBall() {
-            //     clearInterval(interval);
-            //     ball.style.left = "120px";
-            //     expression.textContent = "🤔";
-            //     msg.textContent = "👇 Try a surface to learn about friction!";
-            //     }
-
-                
-            // }
         } 
+
+
+
+        // Simple Machines
+        {
+            let currentSection = 'lever';
+            let animationTimeouts = [];
+            function showMachineType(type) {
+                // Clear any running animations
+                clearAllTimeouts();
+
+                // Hide all sections
+                document.querySelectorAll('.friction-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Show selected section
+                document.getElementById(`${type}-section`).classList.add('active');
+
+                // Update navigation
+                document.querySelectorAll('.type-nav-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.closest('.type-nav-btn').classList.add('active');
+
+                currentSection = type;
+
+                // Reset all animations
+                resetAllSections();
+            }
+            function clearAllTimeouts() {
+                animationTimeouts.forEach(timeout => clearTimeout(timeout));
+                animationTimeouts = [];
+            }
+
+
+            // Add CSS for shake animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-2px); }
+                    75% { transform: translateX(2px); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Initialize
+            document.addEventListener('DOMContentLoaded', function() {
+                // Add keyboard navigation
+                document.addEventListener('keydown', function(e) {
+                    const types = ['lever', 'pulley', 'inclined'];
+                    const currentIndex = types.indexOf(currentSection);
+                    
+                    if (e.key === 'ArrowRight' && currentIndex < types.length - 1) {
+                        showMachineType(types[currentIndex + 1]);
+                    } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                        showMachineType(types[currentIndex - 1]);
+                    }
+                });
+
+                // Add hover effects
+                document.querySelectorAll('.comparison-card, .example-card').forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-8px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                });
+
+                // Smooth scroll to top when changing sections
+                document.querySelectorAll('.type-nav-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            });
+
+
+            
+        //    Lever
+            {
+                const fulcrum = document.getElementById('fulcrum');
+                const load = document.getElementById('load');
+                const force = document.getElementById('force');
+
+                const fulcrumSlider = document.getElementById('fulcrumSlider');
+                const loadSlider = document.getElementById('loadSlider');
+                const forceSlider = document.getElementById('forceSlider');
+
+                function updatePositions() {
+                fulcrum.style.left = fulcrumSlider.value + 'px';
+                load.style.left = loadSlider.value + 'px';
+                force.style.left = forceSlider.value + 'px';
+                }
+
+                fulcrumSlider.addEventListener('input', updatePositions);
+                loadSlider.addEventListener('input', updatePositions);
+                forceSlider.addEventListener('input', updatePositions);
+
+                function checkClass() {
+                const f = parseInt(fulcrumSlider.value);
+                const l = parseInt(loadSlider.value);
+                const fo = parseInt(forceSlider.value);
+
+                let positions = [
+                    { name: "Fulcrum", value: f },
+                    { name: "Load", value: l },
+                    { name: "Force", value: fo }
+                ];
+                positions.sort((a, b) => a.value - b.value);
+
+                let middle = positions[1].name;
+                let result_lever = "";
+                if (middle === "Fulcrum") result_lever = "Class 1 Lever";
+                else if (middle === "Load") result_lever = "Class 2 Lever";
+                else if (middle === "Force") result_lever = "Class 3 Lever";
+
+                document.getElementById('result_lever').innerText = "This is: " + result_lever;
+                }
+
+                updatePositions();
+            }
+
+            // Pulley 
+            {
+                let currentPulleyType = null;
+                const animationContainer = document.getElementById('animationContainer');
+                const pulleyInfo = document.getElementById('pulleyInfo');
+                const effortInfo = document.getElementById('effortInfo');
+                
+                function changePulleyType(type) {
+                    currentPulleyType = type;
+                    resetAnimation();
+                    
+                    // Clear previous elements
+                    const elementsToRemove = document.querySelectorAll('.pulley-wheel, .rope, .weight, .person, .effort-value');
+                    elementsToRemove.forEach(el => el.remove());
+                    
+                    // Create new elements based on type
+                    if (type === 'fixed') {
+                        createFixedPulley();
+                        pulleyInfo.textContent = "Fixed Pulley: Changes direction only. You need the same force to lift the load but it's easier!";
+                        effortInfo.textContent = "Effort Required: 100N (same as direct lift)";
+                    } else if (type === 'movable') {
+                        createMovablePulley();
+                        pulleyInfo.textContent = "Movable Pulley: Halves the effort. You need only half the force to lift the load!";
+                        effortInfo.textContent = "Effort Required: 50N (half of direct lift force)";
+                    } else if (type === 'compound') {
+                        createCompoundPulley();
+                        pulleyInfo.textContent = "Compound System: A mix of fixed and movable pulleys. It quarters the effort!";
+                        effortInfo.textContent = "Effort Required: 25N (quarter of direct lift force)";
+                    }
+                }
+                
+                function createFixedPulley() {
+                    // Fixed pulley
+                    const pulley = document.createElement('div');
+                    pulley.className = 'pulley-wheel fixed-pulley';
+                    animationContainer.appendChild(pulley);
+                    
+                    // Rope
+                    const rope = document.createElement('div');
+                    rope.className = 'rope';
+                    rope.style.height = '200px';
+                    rope.style.top = '20px';
+                    animationContainer.appendChild(rope);
+                    
+                    // Weight
+                    const weight = document.createElement('div');
+                    weight.className = 'weight';
+                    weight.style.bottom = '70px';
+                    weight.style.left = '50%';
+                    weight.style.transform = 'translateX(-50%)';
+                    weight.textContent = '100N';
+                    animationContainer.appendChild(weight);
+                    
+                    // Person
+                    const person = document.createElement('div');
+                    person.className = 'person';
+                    person.style.left = '30%';
+                    const personHead = document.createElement('div');
+                    personHead.className = 'person-head';
+                    const personBody = document.createElement('div');
+                    personBody.className = 'person-body';
+                    person.appendChild(personHead);
+                    person.appendChild(personBody);
+                    animationContainer.appendChild(person);
+                    
+                    // Effort value
+                    const effort = document.createElement('div');
+                    effort.className = 'effort-value';
+                    effort.style.bottom = '100px';
+                    effort.style.left = '25%';
+                    effort.textContent = 'Effort: 100N';
+                    animationContainer.appendChild(effort);
+                }
+                
+                function createMovablePulley() {
+                    // Movable pulley
+                    const pulley = document.createElement('div');
+                    pulley.className = 'pulley-wheel movable-pulley';
+                    animationContainer.appendChild(pulley);
+                    
+                    // Rope
+                    const rope = document.createElement('div');
+                    rope.className = 'rope';
+                    rope.style.height = '120px';
+                    rope.style.top = '20px';
+                    animationContainer.appendChild(rope);
+                    
+                    // Weight
+                    const weight = document.createElement('div');
+                    weight.className = 'weight';
+                    weight.style.bottom = '70px';
+                    weight.style.left = '50%';
+                    weight.style.transform = 'translateX(-50%)';
+                    weight.textContent = '100N';
+                    animationContainer.appendChild(weight);
+                    
+                    // Person
+                    const person = document.createElement('div');
+                    person.className = 'person';
+                    person.style.left = '30%';
+                    const personHead = document.createElement('div');
+                    personHead.className = 'person-head';
+                    const personBody = document.createElement('div');
+                    personBody.className = 'person-body';
+                    person.appendChild(personHead);
+                    person.appendChild(personBody);
+                    animationContainer.appendChild(person);
+                    
+                    // Effort value
+                    const effort = document.createElement('div');
+                    effort.className = 'effort-value';
+                    effort.style.bottom = '100px';
+                    effort.style.left = '25%';
+                    effort.textContent = 'Effort: 50N';
+                    animationContainer.appendChild(effort);
+                }
+                
+                function createCompoundPulley() {
+                    // Compound pulleys
+                    const pulley1 = document.createElement('div');
+                    pulley1.className = 'pulley-wheel compound-pulley-1';
+                    animationContainer.appendChild(pulley1);
+                    
+                    const pulley2 = document.createElement('div');
+                    pulley2.className = 'pulley-wheel compound-pulley-2';
+                    animationContainer.appendChild(pulley2);
+                    
+                    // Rope
+                    const rope = document.createElement('div');
+                    rope.className = 'rope';
+                    rope.style.height = '200px';
+                    rope.style.top = '20px';
+                    rope.style.left = '40%';
+                    animationContainer.appendChild(rope);
+                    
+                    // Weight
+                    const weight = document.createElement('div');
+                    weight.className = 'weight';
+                    weight.style.bottom = '70px';
+                    weight.style.left = '40%';
+                    weight.textContent = '100N';
+                    animationContainer.appendChild(weight);
+                    
+                    // Person
+                    const person = document.createElement('div');
+                    person.className = 'person';
+                    person.style.left = '20%';
+                    const personHead = document.createElement('div');
+                    personHead.className = 'person-head';
+                    const personBody = document.createElement('div');
+                    personBody.className = 'person-body';
+                    person.appendChild(personHead);
+                    person.appendChild(personBody);
+                    animationContainer.appendChild(person);
+                    
+                    // Effort value
+                    const effort = document.createElement('div');
+                    effort.className = 'effort-value';
+                    effort.style.bottom = '100px';
+                    effort.style.left = '15%';
+                    effort.textContent = 'Effort: 25N';
+                    animationContainer.appendChild(effort);
+                }
+                
+                function liftLoad() {
+                    if (!currentPulleyType) {
+                        alert('Please select a pulley type first!');
+                        return;
+                    }
+                    
+                    const weight = document.querySelector('.weight');
+                    const person = document.querySelector('.person');
+                    const effort = document.querySelector('.effort-value');
+                    
+                    weight.classList.add('lifting');
+                    person.classList.add('pulling');
+                    
+                    if (effort) {
+                        effort.style.opacity = '0.7';
+                    }
+                }
+                
+                function resetAnimation() {
+                    const weight = document.querySelector('.weight');
+                    const person = document.querySelector('.person');
+                    const effort = document.querySelector('.effort-value');
+                    
+                    if (weight) {
+                        weight.classList.remove('lifting');
+                        weight.style.transform = 'translateY(0)';
+                    }
+                    
+                    if (person) {
+                        person.classList.remove('pulling');
+                        person.style.transform = 'translateY(0)';
+                    }
+                    
+                    if (effort) {
+                        effort.style.opacity = '1';
+                    }
+                }
+                
+                // Initial setup
+                window.onload = function() {
+                    changePulleyType('fixed');
+                };
+            }
+        } 
+
+
+        
 
 
 
